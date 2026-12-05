@@ -1,0 +1,44 @@
+{
+  "_note": "Made-up sample in the shape SerpApi returns, used only by --dry-run and the tests.",
+  "search_metadata": {"id": "sample", "status": "Success"},
+  "best_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Cape Town International Airport", "id": "CPT", "time": "2027-01-15 15:00"},
+          "arrival_airport": {"name": "George Airport", "id": "GRJ", "time": "2027-01-15 16:00"},
+          "duration": 60,
+          "airline": "FlySafair",
+          "flight_number": "FA 621"
+        }
+      ],
+      "total_duration": 60,
+      "price": 1190,
+      "type": "Round trip",
+      "departure_token": "sample-token-1"
+    }
+  ],
+  "other_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Cape Town International Airport", "id": "CPT", "time": "2027-01-15 17:20"},
+          "arrival_airport": {"name": "George Airport", "id": "GRJ", "time": "2027-01-15 18:15"},
+          "duration": 55,
+          "airline": "Airlink",
+          "flight_number": "4Z 1203"
+        }
+      ],
+      "total_duration": 55,
+      "price": 2480,
+      "type": "Round trip",
+      "departure_token": "sample-token-2"
+    }
+  ],
+  "price_insights": {
+    "lowest_price": 1190,
+    "price_level": "low",
+    "typical_price_range": [1700, 2600],
+    "price_history": [[1767225600, 2100], [1767312000, 1190]]
+  }
+}

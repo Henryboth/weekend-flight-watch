@@ -1,0 +1,50 @@
+# Weekend flight watcher settings
+# Every route is a Friday-out, Sunday-back return trip.
+# Each route gets its own ntfy topic: <your NTFY_TOPIC>-<key>, so each is its own list in the app.
+
+[watch]
+weekends_ahead = 10          # how many upcoming Fri-Sun weekends to track per route
+near_window_days = 28        # weekends closer than this get checked every 2 days...
+near_interval_days = 2
+far_interval_days = 4        # ...the rest every 4 days
+dormant_check_days = 7       # a route with nothing on sale gets one search a week
+searches_per_run = 10        # shared across all routes
+max_searches_per_month = 240 # SerpApi free plan is 250
+
+[deal]
+# Defaults for every route. Any one rule makes a price a deal.
+# A route can override any of these (see Plett below).
+alert_below = 1300           # R, return ticket, per person. 0 switches it off.
+use_google_rating = true     # Google calls it "low" AND it's below Google's typical range
+history_drop_pct = 20        # this much below the usual price seen on this route
+min_history = 20             # prices needed before the history rule switches on
+history_days = 120
+realert_drop = 100           # only re-alert for the same weekend if it drops a further R100
+
+[[routes]]
+key = "cpt-grj"
+name = "Cape Town to George"
+origin = "CPT"
+destination = "GRJ"
+nonstop_only = true
+adults = 1
+# Optional time windows (24h clock, whole hours), e.g. leave Friday after 14:00, return Sunday after 12:00:
+# outbound_times = "14,23"
+# return_times = "12,23"
+
+[[routes]]
+key = "grj-cpt"
+name = "George to Cape Town"
+origin = "GRJ"
+destination = "CPT"
+nonstop_only = true
+adults = 1
+
+[[routes]]
+key = "cpt-pbz"
+name = "Cape Town to Plett"
+origin = "CPT"
+destination = "PBZ"
+nonstop_only = true
+adults = 1
+alert_below = 3000           # guess: Plett flights were CemAir only and pricier than George
