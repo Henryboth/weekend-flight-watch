@@ -10,6 +10,11 @@ sys.path.insert(0, str(ROOT))
 import watcher  # noqa: E402
 
 CONFIG = tomllib.loads((ROOT / "config.toml").read_text())
+# Test-only sleeping route (no flights on sale) with its own price target, so the
+# dormant-route and per-route-override logic stays covered whatever config.toml holds.
+CONFIG["routes"] = [r for r in CONFIG["routes"] if r["key"] != "cpt-pbz"][:2] + [{
+    "key": "cpt-pbz", "name": "Cape Town to Plett", "origin": "CPT", "destination": "PBZ",
+    "nonstop_only": True, "adults": 1, "alert_below": 3000}]
 WATCH = CONFIG["watch"]
 DEAL = CONFIG["deal"]
 NOW = datetime(2026, 12, 3, 7, 23, tzinfo=watcher.SAST)

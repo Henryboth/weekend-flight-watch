@@ -13,7 +13,7 @@ max_searches_per_month = 240 # SerpApi free plan is 250
 
 [deal]
 # Defaults for every route. Any one rule makes a price a deal.
-# A route can override any of these (see Plett below).
+# A route can override any of these (add e.g. alert_below = 3000 under it).
 alert_below = 1300           # R, return ticket, per person. 0 switches it off.
 use_google_rating = true     # Google calls it "low" AND it's below Google's typical range
 history_drop_pct = 20        # this much below the usual price seen on this route
@@ -39,12 +39,3 @@ origin = "GRJ"
 destination = "CPT"
 nonstop_only = true
 adults = 1
-
-[[routes]]
-key = "cpt-pbz"
-name = "Cape Town to Plett"
-origin = "CPT"
-destination = "PBZ"
-nonstop_only = true
-adults = 1
-alert_below = 3000           # guess: Plett flights were CemAir only and pricier than George
