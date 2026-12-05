@@ -1,2 +1,6 @@
 __pycache__/
 .DS_Store
+.secrets/
+node_modules/
+.wrangler/
+web/data.json

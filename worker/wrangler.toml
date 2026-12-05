@@ -1,0 +1,13 @@
+# Cloudflare Worker that keeps the list of phones with flight alerts turned on.
+name = "flight-watch-push"
+main = "index.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "SUBS"
+id = "6ed4ad1f84134f0aab0a055591ea1e04"
+
+[vars]
+ALLOWED_ORIGIN = "https://henryboth.github.io"
+MAX_SUBSCRIPTIONS = "20"

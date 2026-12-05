@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flight Watch</title>
+<meta name="description" content="Friday-out, Sunday-back return fares between Cape Town and George, checked every morning.">
+<meta name="theme-color" content="#13294b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Flights">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1526);--ink:light-dark(#111c2e,#e6ecf5);--mute:light-dark(#5b6678,#93a0b5);
+--line:light-dark(#e4e8ef,#1c2a40);--panel:light-dark(#f5f7fb,#111f36);--band:#13294b;--bandInk:#f3f6fb;
+--low:light-dark(#18805a,#4cc38a);--typical:light-dark(#111c2e,#e6ecf5);--high:light-dark(#b4462c,#f08a6c);--accent:#ffb347}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+.top{background:var(--band);color:var(--bandInk);padding-top:max(clamp(22px,4vw,48px),env(safe-area-inset-top))}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 8px;letter-spacing:-.01em}
+.lede{margin:0;color:#c9d4e6;max-width:60ch}
+.meta{margin:10px 0 0;font-size:14px;color:#9fb0cc}
+.stale{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:#f2d36b;color:#2a2208;font-weight:700;font-size:15px}
+.stale[hidden]{display:none}
+.alerts{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.08);font-size:14px;color:#d4ddec}
+.alerts[hidden]{display:none}
+.alerts p{margin:0;flex:1 1 240px}.alerts b{color:var(--bandInk)}
+.alerts button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+.alerts .on{padding:0 18px;border-radius:99px;background:var(--accent);color:#1d1503}
+.alerts .link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.alerts button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.alerts button:disabled{opacity:.7;cursor:default}
+.route{margin-bottom:clamp(28px,5vw,44px)}
+.route h2{font-size:24px;line-height:1.15;margin:0;padding-top:12px;border-top:3px solid var(--ink)}
+.route .sub{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.route .sub b{color:var(--ink)}
+ul{list-style:none;margin:0;padding:0}
+li a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:44px}
+li a:hover,li a:focus-visible{background:var(--panel);outline:none}
+.when{font-weight:650}
+.price{font-weight:800;font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.detail{color:var(--mute);font-size:13px}
+.tag{font-size:12px;font-weight:700;text-align:right;text-transform:uppercase;letter-spacing:.04em}
+.low .price,.low .tag{color:var(--low)}.high .price,.high .tag{color:var(--high)}
+.deal{background:light-dark(#eaf7f0,#0f2a20)}
+.none .price{color:var(--mute);font-weight:600;font-size:15px}
+.foot{color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+.foot p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <h1>Flight Watch</h1>
+    <p class="lede">Friday-out, Sunday-back nonstop return fares, checked every morning. Tap a weekend to open it in Google Flights.</p>
+    <p class="meta" id="updated">Loading prices…</p>
+    <p class="stale" id="stale" hidden></p>
+    <div class="alerts" id="alerts" hidden></div>
+  </div>
+</header>
+<main class="band"><div class="wrap" id="routes"></div></main>
+<footer class="band foot"><div class="wrap">
+  <p>Prices are per person in rand, from Google Flights via SerpApi. Green means Google rates the fare low for the route, red means high.</p>
+  <p id="usage"></p>
+</div></footer>
+<script src="app.js"></script>
+<script src="push.js"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

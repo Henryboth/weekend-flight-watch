@@ -10,9 +10,17 @@ on:
         description: "Send the weekly summary instead of checking prices"
         type: boolean
         default: false
+      test_alert:
+        description: "Only send a test notification to the phones (no searches)"
+        type: boolean
+        default: false
+  push:
+    branches: [main]       # code or config change: rebuild the page only, no searches
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: flight-watch
@@ -28,12 +36,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Run watcher
+        if: github.event_name != 'push' && inputs.test_alert != true
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          PUSH_OUTBOX: ${{ runner.temp }}/outbox.jsonl
         run: |
           if [ "${{ github.event.schedule }}" = "41 5 * * 1" ] || [ "${{ inputs.summary }}" = "true" ]; then
             python watcher.py --summary
@@ -41,7 +55,24 @@ jobs:
             python watcher.py
           fi
 
+      - name: Send phone alerts
+        if: github.event_name != 'push'
+        # A push hiccup shouldn't stop the price history being saved
+        continue-on-error: true
+        env:
+          PUSH_API: ${{ vars.PUSH_API }}
+          PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_OUTBOX: ${{ runner.temp }}/outbox.jsonl
+        run: |
+          if [ "${{ inputs.test_alert }}" = "true" ]; then
+            node push/send.mjs --test
+          else
+            node push/send.mjs
+          fi
+
       - name: Save price history
+        if: github.event_name != 'push'
         run: |
           git config user.name "flight-watch-bot"
           git config user.email "flight-watch-bot@users.noreply.github.com"
@@ -50,3 +81,23 @@ jobs:
           git commit -m "Price check $(date -u +%Y-%m-%d)"
           git pull --rebase
           git push
+
+      - name: Build page data
+        run: python page_data.py
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  # Publishing runs as its own job, as in GitHub's Pages template
+  deploy:
+    needs: watch
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

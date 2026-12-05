@@ -14,6 +14,7 @@ Environment:
   NTFY_TOPIC                      base ntfy topic; route topics are <base>-<route key>
   NTFY_SERVER                     optional, defaults to https://ntfy.sh
   TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID   optional second channel (one chat, route name in each message)
+  PUSH_OUTBOX                     file to queue phone alerts in (one JSON per line) for push/send.mjs
 """
 from __future__ import annotations
 
@@ -162,6 +163,12 @@ def notify(route: dict, title: str, body: str, link: str | None, dry_run: bool) 
         print(f"\n[{route['name']}] {title}\n{body}\n{link or ''}\n")
         return
     sent = False
+    outbox = os.environ.get("PUSH_OUTBOX")
+    if outbox:  # phone alerts: push/send.mjs sends these after the run
+        tag = f"{route['key']}:{link}" if link else f"{route['key']}:summary"
+        with open(outbox, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"title": title, "body": body, "url": link, "tag": tag}) + "\n")
+        sent = True
     base = os.environ.get("NTFY_TOPIC")
     if base:
         server = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
