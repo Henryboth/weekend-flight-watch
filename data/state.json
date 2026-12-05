@@ -1,0 +1,97 @@
+{
+ "routes": {
+  "cpt-grj": {
+   "alerts": {},
+   "empty_streak": 0,
+   "last_checked": {
+    "2026-12-11": "2026-12-05T12:43:59+02:00",
+    "2026-12-18": "2026-12-05T12:43:59+02:00",
+    "2026-12-25": "2026-12-05T12:43:59+02:00"
+   },
+   "last_dormant_check": null,
+   "observations": [
+    {
+     "airline": "FlySafair",
+     "checked_at": "2026-12-05T12:43:59+02:00",
+     "departs": "2026-12-11 14:40",
+     "flight": "FA 190",
+     "friday": "2026-12-11",
+     "price": 3850,
+     "price_level": "typical",
+     "typical_range": [
+      2500,
+      4850
+     ]
+    },
+    {
+     "airline": "FlySafair",
+     "checked_at": "2026-12-05T12:43:59+02:00",
+     "departs": "2026-12-25 14:40",
+     "flight": "FA 190",
+     "friday": "2026-12-25",
+     "price": 5163,
+     "price_level": "high",
+     "typical_range": [
+      2500,
+      4850
+     ]
+    }
+   ],
+   "status": "active"
+  },
+  "cpt-pbz": {
+   "alerts": {},
+   "empty_streak": 3,
+   "last_checked": {
+    "2026-12-11": "2026-12-05T12:43:59+02:00",
+    "2026-12-18": "2026-12-05T12:43:59+02:00",
+    "2026-12-25": "2026-12-05T12:43:59+02:00"
+   },
+   "last_dormant_check": "2026-12-05T12:43:59+02:00",
+   "observations": [],
+   "status": "no_flights"
+  },
+  "grj-cpt": {
+   "alerts": {},
+   "empty_streak": 0,
+   "last_checked": {
+    "2026-12-11": "2026-12-05T12:43:59+02:00",
+    "2026-12-18": "2026-12-05T12:43:59+02:00",
+    "2026-12-25": "2026-12-05T12:43:59+02:00"
+   },
+   "last_dormant_check": null,
+   "observations": [
+    {
+     "airline": "FlySafair",
+     "checked_at": "2026-12-05T12:43:59+02:00",
+     "departs": "2026-12-18 16:15",
+     "flight": "FA 191",
+     "friday": "2026-12-18",
+     "price": 3699,
+     "price_level": "typical",
+     "typical_range": [
+      2750,
+      4650
+     ]
+    },
+    {
+     "airline": "FlySafair",
+     "checked_at": "2026-12-05T12:43:59+02:00",
+     "departs": "2026-12-25 16:15",
+     "flight": "FA 191",
+     "friday": "2026-12-25",
+     "price": 4759,
+     "price_level": "high",
+     "typical_range": [
+      2750,
+      4650
+     ]
+    }
+   ],
+   "status": "active"
+  }
+ },
+ "usage": {
+  "2026-12": 9
+ }
+}
